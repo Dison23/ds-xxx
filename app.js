@@ -36,6 +36,7 @@ async function loadMe() {
   $('#menu-auth').innerHTML = me
     ? `<p style="color:#aaa;padding:10px">Hola, ${esc(me.name)} ${badge(me)}</p><a href="#" id="logout-link">🚪 Cerrar sesión</a>`
     : `<a href="#" data-nav="login">🔑 Entrar</a><a href="#" data-nav="register">📝 Crear cuenta</a>`;
+  bindNav($('#menu-auth'));
   const lo = $('#logout-link'); if (lo) lo.onclick = async e => { e.preventDefault(); await api('/api/logout', { method: 'POST' }); token = ''; localStorage.removeItem('ds_token'); me = null; go('home'); };
   const ads = await api('/api/ads'); adCode = ads.code || ''; adPublisher = ads.publisherId || '';
   $('#ad-top').innerHTML = adHTML();
