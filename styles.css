@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0f0f0f; color: #f1f1f1; font-family: Arial, Helvetica, sans-serif; }
+a { color: #6cb4ff; text-decoration: none; }
+.hidden { display: none !important; }
+button { cursor: pointer; }
+
+/* Puerta 18+ */
+#age-gate { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.gate-box { max-width: 420px; text-align: center; background: #161616; border: 1px solid #333; border-radius: 12px; padding: 32px 24px; }
+.gate-box h1 { font-size: 40px; margin-bottom: 16px; }
+.gate-warn { color: #ffb020; font-weight: bold; margin-bottom: 10px; }
+.gate-box p { margin-bottom: 12px; color: #ccc; }
+
+/* Cabecera oscura */
+#topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; background: #111; border-bottom: 1px solid #222; padding: 10px 14px; }
+#topbar button { background: none; border: none; color: #fff; font-size: 22px; }
+.logo { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+.logo span { color: #ff2d55; }
+#side-menu { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; background: #181818; z-index: 60; padding: 16px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #333; }
+#side-menu a { color: #eee; padding: 10px; border-radius: 8px; }
+#side-menu a:hover { background: #262626; }
+#menu-close { background: #262626; color: #fff; border: none; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+#search-bar { display: flex; gap: 8px; padding: 12px 14px; background: #161616; }
+#search-bar input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #222; color: #fff; font-size: 16px; }
+#search-bar button { padding: 10px 16px; border-radius: 8px; border: none; background: #ff2d55; color: #fff; font-weight: bold; }
+
+#app { max-width: 760px; margin: 0 auto; padding: 12px 12px 60px; }
+h2 { margin: 14px 0; }
+h3 { margin: 18px 0 8px; }
+.section-title { font-size: 20px; margin: 16px 0 8px; }
+
+/* Lista de videos: una sola columna, miniatura grande */
+.video-card { background: #181818; border-radius: 12px; overflow: hidden; margin-bottom: 18px; border: 1px solid #222; }
+.video-card .thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+.video-card .thumb img, .video-card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.duration-badge { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.85); color: #fff; padding: 3px 7px; border-radius: 5px; font-size: 13px; }
+.video-meta { padding: 12px; }
+.uploader-name { color: #6cb4ff; font-weight: bold; }
+.video-title { font-size: 17px; font-weight: bold; margin: 4px 0; color: #fff; display: block; }
+.video-sub { display: flex; justify-content: space-between; color: #aaa; font-size: 14px; }
+.badge-verified { color: #1e90ff; font-weight: bold; }
+.badge-verified.gold { color: #ffd700; }
+.owner-chip { background: #ffd700; color: #111; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+
+.btn-primary { background: #ff2d55; color: #fff; border: none; border-radius: 8px; padding: 11px 18px; font-size: 16px; font-weight: bold; }
+.btn-ghost { background: none; color: #ccc; border: 1px solid #555; border-radius: 8px; padding: 10px 16px; font-size: 15px; }
+.btn-small { background: #262626; color: #fff; border: 1px solid #444; border-radius: 20px; padding: 6px 14px; font-size: 14px; }
+.btn-small.active { background: #ff2d55; border-color: #ff2d55; }
+.sort-row { display: flex; gap: 8px; margin: 10px 0 16px; flex-wrap: wrap; }
+
+form.auth-form, form.std-form { display: flex; flex-direction: column; gap: 10px; max-width: 480px; }
+form.auth-form input, form.std-form input, form.std-form textarea, form.std-form select { padding: 11px; border-radius: 8px; border: 1px solid #333; background: #222; color: #fff; font-size: 16px; }
+label { color: #bbb; font-size: 14px; }
+.error { color: #ff6b6b; }
+.ok-msg { color: #4ade80; }
+.note { color: #aaa; font-size: 13px; }
+
+.ad-slot { max-width: 760px; margin: 12px auto 0; padding: 0 12px; }
+.ad-placeholder { background: #1c1c1c; border: 1px dashed #444; color: #888; text-align: center; padding: 14px; border-radius: 8px; font-size: 13px; }
+
+/* Canal estilo YouTube */
+.channel-head { text-align: center; padding: 18px 0 8px; }
+.channel-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: #333; }
+.channel-photo-fallback { width: 96px; height: 96px; border-radius: 50%; background: #ff2d55; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; }
+.channel-head h2 { font-size: 26px; margin: 8px 0 2px; }
+.channel-head .counts { color: #aaa; font-size: 14px; }
+.channel-desc { color: #ccc; margin: 8px 0; white-space: pre-wrap; }
+.channel-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid #333; margin: 14px 0; overflow-x: auto; }
+.tabs button { background: none; border: none; color: #aaa; padding: 10px 14px; font-size: 15px; border-bottom: 2px solid transparent; }
+.tabs button.active { color: #fff; border-bottom-color: #ff2d55; }
+
+/* Reproductor + pre-roll */
+.player-wrap { position: relative; background: #000; border-radius: 12px; overflow: hidden; }
+.player-wrap video { width: 100%; display: block; max-height: 70vh; }
+.preroll { position: absolute; inset: 0; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; z-index: 5; }
+.preroll .count { color: #aaa; }
+.video-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.hashtag { color: #6cb4ff; cursor: pointer; margin-right: 6px; }
+.comment { background: #181818; border: 1px solid #222; border-radius: 10px; padding: 10px; margin: 8px 0; }
+.comment .reply { margin-left: 20px; }
+.comment small { color: #999; }
+.channel-row { display: flex; gap: 12px; align-items: center; background: #181818; border: 1px solid #222; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.channel-row img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.trend-tag { display: inline-block; background: #262626; border-radius: 20px; padding: 6px 12px; margin: 4px 4px 4px 0; cursor: pointer; }
