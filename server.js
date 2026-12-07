@@ -52,6 +52,12 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(UPLOAD_DIR));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname)); // por si los archivos de public se subieron sueltos a la raíz del repo
+app.get('/', (req, res) => {
+  const candidates = [path.join(__dirname, 'public', 'index.html'), path.join(__dirname, 'index.html')];
+  for (const f of candidates) { if (fs.existsSync(f)) return res.sendFile(f); }
+  res.status(404).send('Falta public/index.html en el repositorio. Sube los archivos de la carpeta public.');
+});
 
 // ---------- helpers ----------
 const nowISO = () => new Date().toISOString();
