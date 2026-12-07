@@ -145,7 +145,8 @@ async function showChannel(id, tab = 'recent') {
     <div class="channel-head">
       ${ch.photo ? `<img class="channel-photo" src="/uploads/${esc(ch.photo)}" alt="">` : `<span class="channel-photo-fallback">${esc(ch.name[0] || 'D')}</span>`}
       <h2>${esc(ch.name)} ${badge(ch)} ${mine && isOwner ? '<span class="owner-chip">👑 Dueño de la página</span>' : ''}</h2>
-      <p class="counts">${ch.videos} videos · ${ch.followers} seguidores · ${ch.totalViews || 0} visitas</p>
+      <p class="counts">${ch.videos} videos · ${ch.followers} seguidores · ${ch.totalViews || 0} visitas · ${ch.totalLikes || 0} me gusta · ${ch.totalComments || 0} comentarios</p>
+      <p><button class="btn-small" id="stats-btn">📊 Estadísticas</button></p>
       <p class="channel-desc" id="ch-desc">${esc(short)}</p>
       ${desc.length > 120 ? `<button class="btn-small" id="desc-more">…más</button>` : ''}
       <div class="channel-actions">
@@ -165,7 +166,7 @@ async function showChannel(id, tab = 'recent') {
   const dm = $('#desc-more'); if (dm) dm.onclick = () => { $('#ch-desc').textContent = desc; dm.remove(); };
   const fb = $('#follow-btn2'); if (fb) fb.onclick = async () => { if (!me) return alert('Entra para seguir.'); await api('/api/channels/' + id + '/follow', { method: 'POST' }); showChannel(id, tab); };
   const eb = $('#edit-channel-btn'); if (eb) eb.onclick = () => showEditChannel();
-  const sb = $('#stats-btn'); if (sb) sb.onclick = async () => { const s = await api('/api/stats'); if (s.ok) alert(`Estadísticas de la página:\nUsuarios: ${s.stats.users}\nVideos: ${s.stats.videos}\nVisitas: ${s.stats.views}\nMe gusta: ${s.stats.likes}\nComentarios: ${s.stats.comments}`); else alert('Solo el dueño ve las estadísticas.'); };
+  const sb = $('#stats-btn'); if (sb) sb.onclick = () => { alert(`Estadísticas de ${ch.name}:\nVideos: ${ch.videos}\nSeguidores: ${ch.followers}\nVisitas: ${ch.totalViews || 0}\nMe gusta: ${ch.totalLikes || 0}\nComentarios: ${ch.totalComments || 0}`); };
   const ub = $('#upload-btn'); if (ub) ub.onclick = () => showUpload();
 }
 

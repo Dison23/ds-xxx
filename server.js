@@ -263,6 +263,8 @@ app.get('/api/channels/:id', (req, res) => {
   p.isFollowing = req.user ? !!db.prepare('SELECT 1 FROM follows WHERE follower_id=? AND followed_id=?').get(req.user.id, u.id) : false;
   p.followersList = db.prepare('SELECT u.* FROM users u JOIN follows f ON f.follower_id=u.id WHERE f.followed_id=?').all(u.id).map(publicUser);
   p.totalViews = db.prepare("SELECT COALESCE(SUM(views),0) s FROM videos WHERE user_id=? AND visibility='public'").get(u.id).s;
+  p.totalLikes = db.prepare("SELECT COUNT(*) c FROM video_likes l JOIN videos v ON v.id=l.video_id WHERE v.user_id=? AND v.visibility='public'").get(u.id).c;
+  p.totalComments = db.prepare("SELECT COUNT(*) c FROM comments c JOIN videos v ON v.id=c.video_id WHERE v.user_id=? AND v.visibility='public'").get(u.id).c;
   res.json({ ok: true, channel: p });
 });
 app.post('/api/channels/:id/follow', requireAuth, (req, res) => {
