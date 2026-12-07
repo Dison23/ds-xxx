@@ -371,5 +371,30 @@ app.get('/api/stats', requireOwner, (req, res) => {
   }});
 });
 
+// ---------- copia de seguridad diaria (solo el dueño la puede descargar) ----------
+const BACKUP_DIR = path.join(__dirname, 'data', 'backups');
+fs.mkdirSync(BACKUP_DIR, { recursive: true });
+function makeBackup() {
+  const tables = ['users','sessions','videos','video_likes','saved_videos','follows','comments','comment_likes','verification_requests','settings'];
+  const data = { app: 'DS Xxx', date: new Date().toISOString(), tables: {} };
+  for (const t of tables) { try { data.tables[t] = db.prepare(`SELECT * FROM ${t}`).all(); } catch (e) { data.tables[t] = []; } }
+  const day = new Date().toISOString().slice(0, 10);
+  const file = path.join(BACKUP_DIR, `backup-${day}.json`);
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+  // guardar solo los últimos 7 días
+  try { fs.readdirSync(BACKUP_DIR).filter(f => f.startsWith('backup-')).sort().slice(0, -7).forEach(f => fs.unlinkSync(path.join(BACKUP_DIR, f))); } catch (e) {}
+  return file;
+}
+makeBackup();
+setInterval(makeBackup, 60 * 60 * 1000); // revisar cada hora; si cambió el día, crea la copia de ese día
+app.get('/api/backup', requireOwner, (req, res) => {
+  const file = makeBackup();
+  res.download(file, path.basename(file));
+});
+app.get('/api/backups', requireOwner, (req, res) => {
+  const list = fs.readdirSync(BACKUP_DIR).filter(f => f.startsWith('backup-')).sort().reverse();
+  res.json({ ok: true, backups: list });
+});
+
 app.use((err, req, res, next) => { console.error(err); res.status(400).json({ ok: false, error: err.message || 'Error en el servidor.' }); });
 app.listen(PORT, () => console.log('DS Xxx en http://localhost:' + PORT));
