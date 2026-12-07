@@ -163,7 +163,7 @@ app.post('/api/logout', requireAuth, (req, res) => {
   db.prepare('DELETE FROM sessions WHERE token=?').run(token);
   res.json({ ok: true });
 });
-app.get('/api/me', (req, res) => res.json({ ok: true, user: req.user ? publicUser(req.user) : null, isOwner: req.user ? req.user.id === getOwnerId() : false }));
+app.get('/api/me', (req, res) => res.json({ ok: true, user: req.user ? publicUser(req.user) : null, isOwner: req.user ? req.user.id === getOwnerId() : false, ownerExists: !!getOwnerId() }));
 
 // ---------- videos ----------
 const storage = multer.diskStorage({
@@ -390,6 +390,27 @@ setInterval(makeBackup, 60 * 60 * 1000); // revisar cada hora; si cambió el dí
 app.get('/api/backup', requireOwner, (req, res) => {
   const file = makeBackup();
   res.download(file, path.basename(file));
+});
+app.post('/api/restore', (req, res, next) => {
+  // Si la base se borró al actualizar, todavía no hay dueño: deja restaurar a cualquier cuenta con sesión.
+  if (!getOwnerId()) return next();
+  return requireOwner(req, res, next);
+}, (req, res) => {
+  const data = req.body && req.body.tables ? req.body : null;
+  if (!data) return res.status(400).json({ ok: false, error: 'Archivo de copia no válido.' });
+  const tables = ['users','sessions','videos','video_likes','saved_videos','follows','comments','comment_likes','verification_requests','settings'];
+  try {
+    for (const t of tables) {
+      const rows = data.tables[t] || [];
+      for (const r of rows) {
+        const cols = Object.keys(r); if (!cols.length) continue;
+        const placeholders = cols.map(() => '?').join(',');
+        db.prepare(`INSERT OR REPLACE INTO ${t} (${cols.join(',')}) VALUES (${placeholders})`).run(...cols.map(c => r[c]));
+      }
+    }
+    makeBackup();
+    res.json({ ok: true });
+  } catch (e) { res.status(400).json({ ok: false, error: 'No se pudo restaurar: ' + e.message }); }
 });
 app.get('/api/backups', requireOwner, (req, res) => {
   const list = fs.readdirSync(BACKUP_DIR).filter(f => f.startsWith('backup-')).sort().reverse();

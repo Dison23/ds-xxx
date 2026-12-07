@@ -29,7 +29,7 @@ const adHTML = () => adCode ? `<div class="ad-slot-inner">${adCode}</div>` : '<d
 async function loadMe() {
   const d = await api('/api/me');
   me = d.user; isOwner = !!d.isOwner;
-  $('#menu-ads').classList.toggle('hidden', !isOwner);
+  $('#menu-ads').classList.toggle('hidden', !(isOwner || (me && !d.ownerExists))); // sin dueño todavía, cualquiera con cuenta puede reclamarlo guardando los anuncios
   $('#menu-owner').classList.toggle('hidden', !isOwner);
   $('#menu-mychannel').classList.toggle('hidden', !me);
   $('#menu-verify').classList.toggle('hidden', !isOwner); // Verificación solo la ve el dueño
@@ -250,7 +250,9 @@ function showVerify() {
   const b = $('#req-verify'); if (b) b.onclick = async () => { const r = await api('/api/verification/request', { method: 'POST' }); $('#verify-msg').textContent = r.ok ? 'Solicitud enviada. El dueño la revisará.' : (r.error || 'Error'); };
 }
 async function showAds() {
-  if (!isOwner) { app.innerHTML = '<p>Solo el dueño de la página puede ver esta sección.</p>'; return; }
+  const meData = await api('/api/me');
+  if (!isOwner && meData.ownerExists) { app.innerHTML = '<p>Solo el dueño de la página puede ver esta sección.</p>'; return; }
+  if (!me) return showLogin();
   const d = await api('/api/ads/config');
   app.innerHTML = `<h2>📢 Configuración de Anuncios</h2>
     <p class="note">Solo tú, el dueño, ves esta sección. Los anuncios salen en TODOS los videos, los suba quien los suba. Nadie más puede elegir ni cambiar anuncios.</p>
@@ -271,9 +273,13 @@ async function showOwner() {
     <p class="note">La página hace una copia de seguridad automática todos los días (cuentas, videos, likes, comentarios, seguidores y configuración de anuncios). Solo tú, el dueño, puedes descargarla.</p>
     <p><button class="btn-primary" id="backup-btn">⬇️ Descargar copia de seguridad de hoy</button> <span id="backup-msg"></span></p>
     <p id="backup-list" class="note"></p>
+    <h3>♻️ Restaurar copia</h3>
+    <p class="note">Si Render borró las cuentas al actualizar, sube aquí tu última copia de seguridad y se restauran las cuentas, videos, likes y comentarios.</p>
+    <p><input type="file" id="restore-file" accept=".json"><button class="btn-primary" id="restore-btn">Restaurar copia</button> <span id="restore-msg"></span></p>
     <h3>Solicitudes de verificación pendientes</h3>
     ${(reqs.requests || []).length ? reqs.requests.map(r => `<div class="channel-row"><div style="flex:1"><b>${esc(r.user.name)}</b> ${badge(r.user)}</div><button class="btn-small" data-approve="${r.id}">Aprobar</button><button class="btn-small" data-reject="${r.id}">Rechazar</button></div>`).join('') : '<p>No hay solicitudes pendientes.</p>'}`;
   const bb = $('#backup-btn'); if (bb) bb.onclick = async () => { const r = await fetch('/api/backup', { headers: token ? { Authorization: 'Bearer ' + token } : {} }); if (!r.ok) { $('#backup-msg').textContent = 'No se pudo descargar la copia.'; return; } const blob = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ds-xxx-backup-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); $('#backup-msg').textContent = 'Descargando… guarda ese archivo en un lugar seguro.'; };
+  const rb = $('#restore-btn'); if (rb) rb.onclick = async () => { const f = $('#restore-file').files[0]; if (!f) { $('#restore-msg').textContent = 'Elige primero el archivo de la copia.'; return; } let data; try { data = JSON.parse(await f.text()); } catch (e) { $('#restore-msg').textContent = 'Ese archivo no es una copia válida.'; return; } const r = await api('/api/restore', { method: 'POST', body: JSON.stringify(data) }); $('#restore-msg').textContent = r.ok ? 'Copia restaurada. Recarga la página.' : (r.error || 'Error al restaurar.'); };
   const bl = await api('/api/backups'); if (bl.ok && bl.backups) $('#backup-list').textContent = 'Copias guardadas: ' + (bl.backups.join(', ') || 'ninguna todavía');
   app.querySelectorAll('[data-approve]').forEach(b => b.onclick = async () => { await api('/api/verification/' + b.dataset.approve + '/approve', { method: 'POST' }); showOwner(); });
   app.querySelectorAll('[data-reject]').forEach(b => b.onclick = async () => { await api('/api/verification/' + b.dataset.reject + '/reject', { method: 'POST' }); showOwner(); });
