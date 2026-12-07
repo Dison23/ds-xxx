@@ -1,4 +1,4 @@
-// DS Xxx - servidor Node.js + Express + SQLite (node:sqlite, sin dependencias nativas)
+// DSXxx - servidor Node.js + Express + SQLite (node:sqlite, sin dependencias nativas)
 // Español. Requiere Node >= 22.
 'use strict';
 const fs = require('fs');
@@ -376,7 +376,7 @@ const BACKUP_DIR = path.join(__dirname, 'data', 'backups');
 fs.mkdirSync(BACKUP_DIR, { recursive: true });
 function makeBackup() {
   const tables = ['users','sessions','videos','video_likes','saved_videos','follows','comments','comment_likes','verification_requests','settings'];
-  const data = { app: 'DS Xxx', date: new Date().toISOString(), tables: {} };
+  const data = { app: 'DSXxx', date: new Date().toISOString(), tables: {} };
   for (const t of tables) { try { data.tables[t] = db.prepare(`SELECT * FROM ${t}`).all(); } catch (e) { data.tables[t] = []; } }
   const day = new Date().toISOString().slice(0, 10);
   const file = path.join(BACKUP_DIR, `backup-${day}.json`);
@@ -397,4 +397,4 @@ app.get('/api/backups', requireOwner, (req, res) => {
 });
 
 app.use((err, req, res, next) => { console.error(err); res.status(400).json({ ok: false, error: err.message || 'Error en el servidor.' }); });
-app.listen(PORT, () => console.log('DS Xxx en http://localhost:' + PORT));
+app.listen(PORT, () => console.log('DSXxx en http://localhost:' + PORT));

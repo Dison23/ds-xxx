@@ -1,4 +1,4 @@
-# DS Xxx — página de videos (copia desplegable)
+# DSXxx — página de videos (copia desplegable)
 
 Página de videos con registro, canales propios, verificación y anuncios del dueño.
 Hecha con **Node.js + Express + SQLite** (base de datos en un archivo, sin base de datos externa).
@@ -40,7 +40,7 @@ Abre http://localhost:3000 en el navegador.
 ```bash
 git init
 git add .
-git commit -m "DS Xxx"
+git commit -m "DSXxx"
 git branch -M main
 git remote add origin https://github.com/TU-USUARIO/ds-xxx.git
 git push -u origin main
@@ -67,7 +67,7 @@ git push -u origin main
 
 1. Crea tu cuenta en ExoClick como **Publisher / Editor** y agrega tu sitio (el enlace de Render).
 2. En ExoClick, crea un espacio publicitario y copia el código que te den (es un pedazo de código con `<script>`, no lo escribas a mano).
-3. En DS Xxx, crea tu cuenta **primero que nadie** y entra.
+3. En DSXxx, crea tu cuenta **primero que nadie** y entra.
 4. Abre el menú ☰ → **Anuncios**, pega el código completo en el campo, guarda.
 5. Con eso quedas como dueño: tu insignia se vuelve dorada y los anuncios empiezan a salir en todos los videos (arriba, entre videos, en la página del video y antes de cada video).
 

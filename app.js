@@ -1,4 +1,4 @@
-// DS Xxx - cliente (vanilla JS). El @usuario NUNCA se muestra en público.
+// DSXxx - cliente (vanilla JS). El @usuario NUNCA se muestra en público.
 'use strict';
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -32,7 +32,7 @@ async function loadMe() {
   $('#menu-ads').classList.toggle('hidden', !isOwner);
   $('#menu-owner').classList.toggle('hidden', !isOwner);
   $('#menu-mychannel').classList.toggle('hidden', !me);
-  $('#menu-verify').classList.toggle('hidden', !me);
+  $('#menu-verify').classList.toggle('hidden', !isOwner); // Verificación solo la ve el dueño
   $('#menu-auth').innerHTML = me
     ? `<p style="color:#aaa;padding:10px">Hola, ${esc(me.name)} ${badge(me)}</p><a href="#" id="logout-link">🚪 Cerrar sesión</a>`
     : `<a href="#" data-nav="login">🔑 Entrar</a><a href="#" data-nav="register">📝 Crear cuenta</a>`;
@@ -241,6 +241,7 @@ function showRegister() {
 }
 
 function showVerify() {
+  if (!isOwner) { app.innerHTML = '<p>Solo el dueño de la página puede ver la verificación.</p>'; return; }
   if (!me) return showLogin();
   app.innerHTML = `<h2>✔️ Verificación</h2>
     <p>Las cuentas verificadas tienen una insignia azul ✔ junto al nombre. La cuenta del dueño tiene la misma insignia, pero <b style="color:#ffd700">dorada ✔</b>.</p>

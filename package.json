@@ -1,1 +1,1 @@
-{"dependencies":{"express":"^5.3.0","multer":"^2.5.0"},"description":"DS Xxx - página de videos con registro, canales, anuncios del dueño y verificación","engines":{"node":">=22"},"main":"server.js","name":"ds-xxx","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
+{"dependencies":{"express":"^5.3.0","multer":"^2.5.0"},"description":"DSXxx - página de videos con registro, canales, anuncios del dueño y verificación","engines":{"node":">=22"},"main":"server.js","name":"ds-xxx","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
